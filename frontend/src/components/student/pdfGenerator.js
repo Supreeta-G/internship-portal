@@ -62,9 +62,15 @@ const compileTemplate = (templateName, data) => {
 // ─── Helper: generate PDF from HTML string ────────────────────────────────────
 const generatePDF = async (htmlContent) => {
   const browser = await puppeteer.launch({
-    headless: 'new',
-    args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
-  });
+  headless: 'new',
+  executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || null,
+  args: [
+    '--no-sandbox',
+    '--disable-setuid-sandbox',
+    '--disable-dev-shm-usage',
+    '--disable-gpu',
+  ],
+});
 
   try {
     const page = await browser.newPage();

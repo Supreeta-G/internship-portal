@@ -10,7 +10,7 @@ const AdminHolidays = () => {
   const [saving, setSaving]         = useState(false);
   const [toast, setToast]           = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 1;
+  const itemsPerPage = 2;
 
   const showToast = (msg, type = 'success') => {
     setToast({ msg, type });

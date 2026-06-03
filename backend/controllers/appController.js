@@ -856,7 +856,7 @@ const uploadOfferLetter = async (req, res) => {
         [fileUrl, application_id]
       );
     }
-
+    
     console.log("✅ Offer Letter Saved:", fileUrl);
 
     res.json({ 
@@ -1056,6 +1056,8 @@ app.currentDate = new Date();
       margin: { top: '20mm', bottom: '20mm', left: '20mm', right: '20mm' }
     });
 
+  
+
     console.log("✅ PDF GENERATED! Size:", pdfBuffer.length, "bytes");
 
     res.setHeader('Content-Type', 'application/pdf');
@@ -1074,6 +1076,63 @@ app.currentDate = new Date();
   }
 };
 
+const requestNewCompany = async (req, res) => {
+  try {
+    const { company_name } = req.body;
+    const student_id = req.user.userId;
+
+    if (!company_name || !company_name.trim()) {
+      return res.status(400).json({ error: 'Company name is required' });
+    }
+
+    await pool.query(`
+      INSERT INTO company_requests (company_name, requested_by, status, created_at)
+      VALUES ($1, $2, 'pending', NOW())
+    `, [company_name.trim(), student_id]);
+
+    res.json({ success: true, message: 'Company request sent to admin' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Failed to send request' });
+  }
+};
+
+const updateCompanyRequest = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { status } = req.body;
+    await pool.query(
+      `UPDATE company_requests SET status = $1 WHERE id = $2`,
+      [status, id]
+    );
+    res.json({ success: true });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Failed to update request' });
+  }
+};
+
+const getCompanyRequests = async (req, res) => {
+  try {
+    const { rows } = await pool.query(`
+      SELECT 
+        cr.id,
+        cr.company_name,
+        COUNT(*) AS request_count,
+        MAX(cr.created_at) AS last_requested,
+        STRING_AGG(u.full_name, ', ') AS requested_by_names
+      FROM company_requests cr
+      LEFT JOIN users u ON cr.requested_by = u.user_id
+      WHERE cr.status = 'pending'
+      GROUP BY cr.id, cr.company_name
+      ORDER BY last_requested DESC
+    `);
+    res.json(rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Failed to fetch company requests' });
+  }
+};
 
 // ==================== FINAL EXPORTS ====================
 module.exports = {
@@ -1107,4 +1166,7 @@ module.exports = {
   getHolidays, 
   addHoliday, 
   deleteHoliday,
+  getCompanyRequests,
+  requestNewCompany,
+  updateCompanyRequest,
 };

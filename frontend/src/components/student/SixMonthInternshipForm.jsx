@@ -326,10 +326,18 @@ const SixMonthInternshipForm = () => {
     }
   };
 
-  const requestNewCompany = () => {
-    const name = prompt("Enter the new company name to request from Admin:");
-    if (name) alert(`✅ Request for "${name}" has been sent to Admin.`);
-  };
+  const requestNewCompany = async () => {
+  const name = prompt("Enter the new company name to request from Admin:");
+  if (!name || !name.trim()) return;
+  try {
+    await api.post('/applications/request-company', { 
+      company_name: name.trim() 
+    });
+    alert(`✅ Request for "${name}" sent to Admin!`);
+  } catch (err) {
+    alert('Failed to send request');
+  }
+};
 
   return (
     <div className="p-6 max-w-4xl mx-auto">
@@ -770,7 +778,7 @@ const SixMonthInternshipForm = () => {
 
         <p className="text-sm text-gray-600 mb-4">Upload signed parent's consent letter (PDF, max 5MB)</p>
         <button
-          onClick={() => window.open('import.meta.env.VITE_BACKEND_URL/uploads/parent_temp/Parent Consent Letter Template.pdf', '_blank')}
+          onClick={() => window.open(`${import.meta.env.VITE_BACKEND_URL}/uploads/parent_temp/Parent Consent Letter Template.pdf`, '_blank')}
           className="mb-6 w-full flex items-center justify-center gap-2 px-6 py-3.5 
                     bg-white border-2 border-dashed border-gray-300 hover:border-fern 
                     hover:bg-fern hover:text-white rounded-2xl text-sm font-medium 

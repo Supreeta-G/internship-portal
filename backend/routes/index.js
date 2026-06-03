@@ -54,4 +54,7 @@ router.get('/holidays', authenticateToken, appCtrl.getHolidays);
 router.post('/admin/holidays', requireRole('admin'), appCtrl.addHoliday);
 router.delete('/admin/holidays/:id', requireRole('admin'), appCtrl.deleteHoliday);
 
+router.get('/admin/company-requests', requireRole('admin'), appCtrl.getCompanyRequests);
+router.post('/applications/request-company', requireRole('student'), appCtrl.requestNewCompany);
+router.patch('/admin/company-requests/:id', requireRole('admin'), appCtrl.updateCompanyRequest);
 module.exports = router;

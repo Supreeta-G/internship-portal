@@ -238,7 +238,7 @@ const MyApplications = () => {
                         </span>
                       )}
                     </div>
-
+                    
                     {/* Tutor remarks */}
                     {app.tutor_remarks && (
                       <div className={`ml-6 p-3 rounded-xl text-xs border ${

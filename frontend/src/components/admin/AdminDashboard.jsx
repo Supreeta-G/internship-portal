@@ -1,24 +1,64 @@
 import React, { useEffect, useState } from 'react';
-import { Users, FileText, CheckCircle, Clock, Building2, XCircle, TrendingUp, Shield } from 'lucide-react';
+import { Users, FileText, CheckCircle, Clock, Building2, XCircle, TrendingUp, Shield, Plus, Loader } from 'lucide-react';
 import api from '../../api.js';
 
 const AdminDashboard = () => {
-  const [stats, setStats] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [stats, setStats]                     = useState(null);
+  const [loading, setLoading]                 = useState(true);
+  const [error, setError]                     = useState(null);
+  const [companyRequests, setCompanyRequests] = useState([]);
+  const [addingCompany, setAddingCompany]     = useState(null);
+  const [toast, setToast]                     = useState(null);
 
-  useEffect(() => {
-    api.get('/admin/stats')
-      .then(({ data }) => {
-        setStats(data);
-        setError(null);
-      })
-      .catch(err => {
-        console.error(err);
-        setError("Failed to load statistics");
-      })
-      .finally(() => setLoading(false));
-  }, []);
+  const showToast = (msg, type = 'success') => {
+  setToast({ msg, type });
+  setTimeout(() => setToast(null), 4000);
+};
+
+const loadData = () => {
+  Promise.all([
+    api.get('/admin/stats'),
+    api.get('/admin/company-requests'),
+  ])
+    .then(([statsRes, reqRes]) => {
+      setStats(statsRes.data);
+      setCompanyRequests(reqRes.data);
+      setError(null);
+    })
+    .catch(err => {
+      console.error(err);
+      setError('Failed to load statistics');
+    })
+    .finally(() => setLoading(false));
+};
+
+useEffect(() => { loadData(); }, []);
+
+const handleAddCompany = async (companyName, requestId) => {
+  const address = prompt(`Enter address for "${companyName}" (optional):`);
+  if (address === null) return;
+
+  setAddingCompany(companyName);
+  try {
+    // Add to companies table
+    await api.post('/admin/companies', { 
+      name: companyName, 
+      address: address || '' 
+    });
+
+    // Mark request as approved
+    await api.patch(`/admin/company-requests/${requestId}`, { 
+      status: 'approved' 
+    });
+
+    showToast(`"${companyName}" added to company directory!`);
+    loadData();
+  } catch (err) {
+    showToast(err.response?.data?.error || 'Failed to add company', 'error');
+  } finally {
+    setAddingCompany(null);
+  }
+};
 
   if (loading) {
     return (
@@ -79,7 +119,7 @@ const AdminDashboard = () => {
           </div>
         ))}
       </div>
-
+      
       {/* Quick Actions */}
       <div className="grid md:grid-cols-3 gap-4">
         {[
@@ -113,6 +153,78 @@ const AdminDashboard = () => {
           </a>
         ))}
       </div>
+      {/* Toast */}
+{toast && (
+  <div className={`fixed top-5 right-5 z-[9999] px-4 py-3 rounded-xl text-white text-sm font-medium shadow-lg
+    ${toast.type === 'error' ? 'bg-red-600' : 'bg-fern'}`}>
+    {toast.msg}
+  </div>
+)}
+
+{/* Company Requests */}
+{companyRequests.length > 0 && (
+  <div className="mb-10">
+    <div className="flex items-center justify-between mb-4">
+      <div>
+        <h2 className="text-xl font-bold text-forest">Company Name Requests</h2>
+        <p className="text-sm text-sage/70 mt-0.5">
+          Students used these company names manually — add them to the directory
+        </p>
+      </div>
+      <span className="bg-amber-100 text-amber-700 text-xs font-semibold px-3 py-1 rounded-full">
+        {companyRequests.length} pending
+      </span>
+    </div>
+    <div className="card border border-sage/20 overflow-hidden">
+      <table className="w-full text-sm">
+        <thead>
+          <tr className="bg-bone border-b border-sage/20 text-xs text-sage uppercase tracking-wide">
+            <th className="px-5 py-3 text-left">Company Name</th>
+            <th className="px-5 py-3 text-center">Applications</th>
+            <th className="px-5 py-3 text-left">Last Requested</th>
+            <th className="px-5 py-3 text-center">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {companyRequests.map((req, i) => (
+            <tr key={i} className="border-b border-sage/10 last:border-0 hover:bg-bone/40">
+              <td className="px-5 py-3 font-medium text-forest">
+                <div className="flex items-center gap-2">
+                  <Building2 className="w-4 h-4 text-sage/50 flex-shrink-0" />
+                  {req.company_name}
+                </div>
+              </td>
+              <td className="px-5 py-3 text-center">
+                <span className="bg-blue-100 text-blue-700 text-xs font-semibold px-2.5 py-1 rounded-full">
+                  {req.request_count}
+                </span>
+              </td>
+              <td className="px-5 py-3 text-sage/70 text-xs">
+                {new Date(req.last_requested).toLocaleDateString('en-IN', {
+                  day: '2-digit', month: 'short', year: 'numeric'
+                })}
+              </td>
+              <td className="px-5 py-3 text-center">
+                <button
+                  onClick={() => handleAddCompany(req.company_name, req.id)}
+                  disabled={addingCompany === req.company_name}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-fern hover:bg-fern/90 
+                             disabled:opacity-50 text-white text-xs font-semibold rounded-lg transition-all"
+                >
+                  {addingCompany === req.company_name
+                    ? <Loader className="w-3.5 h-3.5 animate-spin" />
+                    : <Plus className="w-3.5 h-3.5" />
+                  }
+                  Add to Directory
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+)}
     </div>
   );
 };
