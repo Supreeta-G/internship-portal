@@ -1,8 +1,9 @@
 // src/pages/Login.jsx
 import React, { useState, useEffect } from "react";
 
-const API_BASE = "http://localhost:5001/api";
-
+const API_BASE =import.meta.env.VITE_API_URL;
+// In your LoginPage.jsx, add this temporarily
+console.log("API BASE:", import.meta.env.VITE_API_URL);
 const EyeIcon = ({ open }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"

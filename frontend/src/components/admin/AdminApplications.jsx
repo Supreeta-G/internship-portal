@@ -152,7 +152,7 @@ const AdminApplications = () => {
     setPdfLoading(application_id);
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('http://localhost:5001/api/generate-pdf', {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/generate-pdf`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -350,7 +350,7 @@ const AdminApplications = () => {
                           <td className="px-4 py-3 whitespace-nowrap" onClick={e => e.stopPropagation()}>
                             {(app.offer_letter_full_url || app.offer_letter_url) ? (
                               <a
-                                href={app.offer_letter_full_url || 'http://localhost:5001' + app.offer_letter_url}
+                                href={app.offer_letter_full_url ||import.meta.env.VITE_BACKEND_URL + app.offer_letter_url}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1 text-xs text-fern hover:underline font-medium"
@@ -362,7 +362,7 @@ const AdminApplications = () => {
                           <td className="px-4 py-3 whitespace-nowrap" onClick={e => e.stopPropagation()}>
                             {app.parent_permission_url ? (
                               <a
-                                href={'http://localhost:5001' + app.parent_permission_url}
+                                href={import.meta.env.VITE_BACKEND_URL + app.parent_permission_url}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1 text-xs text-fern hover:underline font-medium"

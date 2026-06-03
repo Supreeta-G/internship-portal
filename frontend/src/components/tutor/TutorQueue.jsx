@@ -3,6 +3,8 @@ import { CheckCircle, XCircle, Clock, FileDown, ChevronDown, ChevronUp, Building
 import * as XLSX from 'xlsx';
 import api from '../../api.js';
 import Pagination from '../../components/Pagination';
+const API_BASE = import.meta.env.VITE_API_URL;
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
 const TutorQueue = ({ filter }) => {
   const [apps, setApps]               = useState([]);
@@ -201,7 +203,7 @@ const TutorQueue = ({ filter }) => {
     setPdfLoading(application_id);
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('http://localhost:5001/api/generate-pdf', {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/generate-pdf`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -488,7 +490,7 @@ const TutorQueue = ({ filter }) => {
                             <td className="px-4 py-3 whitespace-nowrap" onClick={e => e.stopPropagation()}>
                               {(app.offer_letter_full_url || app.offer_letter_url) ? (
                                 <a
-                                  href={app.offer_letter_full_url || `http://localhost:5001${app.offer_letter_url}`}
+                                  href={app.offer_letter_full_url || `${BACKEND_URL}${app.offer_letter_url}`}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="inline-flex items-center gap-1 text-xs text-fern hover:underline font-medium"
@@ -500,7 +502,7 @@ const TutorQueue = ({ filter }) => {
                             <td className="px-4 py-3 whitespace-nowrap" onClick={e => e.stopPropagation()}>
                               {app.parent_permission_url ? (
                                 <a
-                                  href={`http://localhost:5001${app.parent_permission_url}`}
+                                  href={`${BACKEND_URL}${app.parent_permission_url}`}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="inline-flex items-center gap-1 text-xs text-fern hover:underline font-medium"
@@ -638,7 +640,7 @@ const TutorQueue = ({ filter }) => {
                             {(app.offer_letter_url || app.offer_letter_full_url) && (
                               <div className="lg:col-span-2 bg-green-50 border border-green-200 p-6 rounded-3xl">
                                 <h4 className="font-semibold mb-3">Offer Letter</h4>
-                                <a href={app.offer_letter_full_url || `http://localhost:5001${app.offer_letter_url}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-green-600 hover:text-green-700 hover:underline font-medium">
+                                <a href={app.offer_letter_full_url || `${import.meta.env.VITE_BACKEND_URL}${app.offer_letter_url}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-green-600 hover:text-green-700 hover:underline font-medium">
                                   View Offer Letter <FileDown className="w-4 h-4" />
                                 </a>
                               </div>
@@ -648,7 +650,7 @@ const TutorQueue = ({ filter }) => {
                             {app.parent_permission_url && (
                               <div className="lg:col-span-2 bg-green-50 border border-green-200 p-6 rounded-3xl">
                                 <h4 className="font-semibold mb-3">Parent Permission Letter</h4>
-                                <a href={`http://localhost:5001${app.parent_permission_url}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-green-600 hover:underline font-medium">
+                                <a href={`${BACKEND_URL}${app.parent_permission_url}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-green-600 hover:underline font-medium">
                                   View Parent Permission Letter <FileDown className="w-4 h-4" />
                                 </a>
                               </div>

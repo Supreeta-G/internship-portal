@@ -1,0 +1,51 @@
+services:
+
+  db:
+    image: postgres:15-alpine
+    container_name: psg_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: yourpassword
+      POSTGRES_DB: interndemo
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    networks:
+      - psg_network
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    container_name: psg_backend
+    ports:
+      - "5001:5001"
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./backend/uploads:/app/uploads
+    depends_on:
+      - db
+    networks:
+      - psg_network
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: psg_frontend
+    ports:
+      - "5173:5173"
+    env_file:
+      - ./frontend/.env
+    depends_on:
+      - backend
+    networks:
+      - psg_network
+    restart: unless-stopped
+
+volumes:
+  pg_data:
+
+networks:
+  psg_network:
+    driver: bridge

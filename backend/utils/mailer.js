@@ -123,7 +123,7 @@ const sendTutorNotificationEmail = async (tutorEmail, tutorName, studentName, co
       Please review and take action at the earliest in the Tutor Portal.
     </p>
     <div style="text-align:center;margin:24px 0;">
-      <a href="${process.env.FRONTEND_URL || 'http://localhost:5173'}/tutor/queue" 
+        <a href="${process.env.FRONTEND_URL}/tutor/queue">
          style="background:#588157;color:#fff;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:600;">
         Review Application →
       </a>

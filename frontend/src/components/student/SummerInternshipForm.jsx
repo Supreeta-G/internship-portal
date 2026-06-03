@@ -755,7 +755,7 @@ const handleParentPermissionUpload = async (e) => {
             <FileDown className="w-5 h-5 text-green-600" />
             <span className="text-sm">Offer Letter Uploaded</span>
             <a 
-              href={`http://localhost:5001${form.offer_letter_url}`} 
+              href={`import.meta.env.VITE_BACKEND_URL${form.offer_letter_url}`} 
               target="_blank" 
               rel="noopener noreferrer"
               className="text-fern underline text-sm ml-auto flex items-center gap-1"
@@ -775,7 +775,7 @@ const handleParentPermissionUpload = async (e) => {
         <p className="text-sm text-gray-600 mb-4">Upload signed parent's consent letter (PDF, max 5MB)</p>
         {/* Template Button - Corrected Path */}
   <button
-    onClick={() => window.open('http://localhost:5001/uploads/parent_temp/Parent Consent Letter Template.pdf', '_blank')}
+    onClick={() => window.open('import.meta.env.VITE_BACKEND_URL/uploads/parent_temp/Parent Consent Letter Template.pdf', '_blank')}
     className="mb-6 w-full flex items-center justify-center gap-2 px-6 py-3.5 
                bg-white border-2 border-dashed border-gray-300 hover:border-fern 
                hover:bg-fern hover:text-white rounded-2xl text-sm font-medium 
@@ -799,7 +799,7 @@ const handleParentPermissionUpload = async (e) => {
             <FileDown className="w-5 h-5 text-green-600" />
             <span className="text-sm">Parent Permission Letter Uploaded</span>
             <a 
-              href={`http://localhost:5001${form.parent_permission_url}`} 
+              href={`${import.meta.env.VITE_API_URL}${form.parent_permission_url}`} 
               target="_blank" 
               rel="noopener noreferrer"
               className="text-fern underline text-sm ml-auto"

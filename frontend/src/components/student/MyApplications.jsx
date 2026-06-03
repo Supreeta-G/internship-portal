@@ -53,7 +53,7 @@ const MyApplications = () => {
   setPdfLoading(application_id);
   try {
     const token = localStorage.getItem('token');
-    const response = await fetch('http://localhost:5001/api/generate-pdf', {
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/generate-pdf`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
