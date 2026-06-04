@@ -229,4 +229,3 @@ module.exports = {
   login,
   detectRole,
 };
-
