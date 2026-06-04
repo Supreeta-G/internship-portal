@@ -4,28 +4,20 @@ services:
     build: ./backend
     container_name: psg_backend
     ports:
-      - "5001:5001"
+      - "5002:5002"
     env_file:
       - ./backend/.env
     volumes:
       - ./backend/uploads:/app/uploads
-    networks:
-      - psg_network
     restart: unless-stopped
 
   frontend:
     build: ./frontend
     container_name: psg_frontend
     ports:
-      - "5173:5173"
+      - "5555:5173"
     env_file:
       - ./frontend/.env
     depends_on:
       - backend
-    networks:
-      - psg_network
     restart: unless-stopped
-
-networks:
-  psg_network:
-    driver: bridge

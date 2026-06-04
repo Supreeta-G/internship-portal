@@ -83,7 +83,7 @@ app.use('/api', routes);
 const startServer = async () => {
   try {
     await connectToDb();
-    const PORT = process.env.PORT || 5001;
+    const PORT = process.env.PORT || 5002;
     app.listen(PORT, () => {
       console.log(`🚀 Server running on http://localhost:${PORT}`);
     });
