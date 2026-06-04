@@ -1,9 +1,10 @@
 // src/pages/Login.jsx
 import React, { useState, useEffect } from "react";
 
-const API_BASE =import.meta.env.VITE_API_URL;
+const API_BASE = import.meta.env.VITE_API_URL;
 // In your LoginPage.jsx, add this temporarily
 console.log("API BASE:", import.meta.env.VITE_API_URL);
+
 const EyeIcon = ({ open }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -123,55 +124,56 @@ function ForgotPasswordFlow({ onBack }) {
   };
 
   // ── Step 2: Reset Password ──
- const handleResetPassword = async () => {
-  setError("");
-  
-  if (fpNewPass.length < 8) {
-    setError("Password must be at least 8 characters.");
-    return;
-  }
-  if (fpNewPass !== fpConfirmPass) {
-    setError("Passwords do not match.");
-    return;
-  }
-
-  setLoading(true);
-
-  try {
-    const response = await fetch(`${API_BASE}/auth/reset-password`, {
-      method: "POST",
-      headers: { 
-        "Content-Type": "application/json" 
-      },
-      body: JSON.stringify({ 
-        email: fpEmail, 
-        otp: fpOtp, 
-        newPassword: fpNewPass 
-      }),
-    });
-
-    const data = await response.json();
-
-    if (response.ok) {
-      setSuccess(true);
-      alert("✅ Password reset successful! You can now login with new password.");
-    } else {
-      setError(data.error || "Failed to reset password. Please try again.");
+  const handleResetPassword = async () => {
+    setError("");
+    if (fpNewPass.length < 8) {
+      setError("Password must be at least 8 characters.");
+      return;
     }
-  } catch (err) {
-    console.error(err);
-    setError("Server error. Please check your connection and try again.");
-  } finally {
-    setLoading(false);
-  }
-};
+    if (fpNewPass !== fpConfirmPass) {
+      setError("Passwords do not match.");
+      return;
+    }
+    setLoading(true);
+    try {
+      const response = await fetch(`${API_BASE}/auth/reset-password`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: fpEmail,
+          otp: fpOtp,
+          newPassword: fpNewPass,
+        }),
+      });
+      const data = await response.json();
+      if (response.ok) {
+        setSuccess(true);
+        alert("✅ Password reset successful! You can now login with new password.");
+      } else {
+        setError(data.error || "Failed to reset password. Please try again.");
+      }
+    } catch (err) {
+      console.error(err);
+      setError("Server error. Please check your connection and try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   // ── Success Screen ──
   if (success) {
     return (
       <div className="w-full text-center space-y-6">
         <div className="w-16 h-16 bg-fern/10 rounded-full flex items-center justify-center mx-auto">
-          <svg className="w-8 h-8 text-fern" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+          <svg
+            className="w-8 h-8 text-fern"
+            fill="none"
+            viewBox="0 0 24 24"
+            strokeWidth={2}
+            stroke="currentColor"
+          >
             <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
           </svg>
         </div>
@@ -190,7 +192,7 @@ function ForgotPasswordFlow({ onBack }) {
   }
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-4 sm:space-y-5">
       {/* Back button */}
       <button
         onClick={onBack}
@@ -217,19 +219,33 @@ function ForgotPasswordFlow({ onBack }) {
                 }`}
               >
                 {step > i ? (
-                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor">
+                  <svg
+                    className="w-3.5 h-3.5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth={2.5}
+                    stroke="currentColor"
+                  >
                     <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                   </svg>
                 ) : (
                   i + 1
                 )}
               </div>
-              <span className={`text-xs font-semibold hidden sm:block ${step === i ? "text-forest" : "text-forest/40"}`}>
+              <span
+                className={`text-xs font-semibold hidden sm:block ${
+                  step === i ? "text-forest" : "text-forest/40"
+                }`}
+              >
                 {label}
               </span>
             </div>
             {i < 2 && (
-              <div className={`flex-1 h-0.5 rounded-full transition-all duration-500 ${step > i ? "bg-fern" : "bg-sage/20"}`} />
+              <div
+                className={`flex-1 h-0.5 rounded-full transition-all duration-500 ${
+                  step > i ? "bg-fern" : "bg-sage/20"
+                }`}
+              />
             )}
           </React.Fragment>
         ))}
@@ -237,8 +253,8 @@ function ForgotPasswordFlow({ onBack }) {
 
       {/* Title */}
       <div>
-        <h2 className="text-2xl sm:text-3xl font-black text-forest mb-1">Forgot Password</h2>
-        <p className="text-forest/60 text-sm">
+        <h2 className="text-xl sm:text-2xl font-black text-forest mb-1">Forgot Password</h2>
+        <p className="text-forest/60 text-xs sm:text-sm">
           {step === 0 && "We'll send an OTP to your college email."}
           {step === 1 && `OTP sent to ${fpEmail}. Check your inbox.`}
           {step === 2 && "Create a new password for your account."}
@@ -247,16 +263,18 @@ function ForgotPasswordFlow({ onBack }) {
 
       {/* Error */}
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-600 text-sm px-4 py-3 rounded-xl">
+        <div className="bg-red-50 border border-red-200 text-red-600 text-xs sm:text-sm px-3 sm:px-4 py-2.5 rounded-xl">
           {error}
         </div>
       )}
 
       {/* ── STEP 0: Email ── */}
       {step === 0 && (
-        <div className="space-y-5">
+        <div className="space-y-4">
           <div>
-            <label className="text-sm font-semibold text-forest/80 block mb-2">College Email</label>
+            <label className="text-xs sm:text-sm font-semibold text-forest/80 block mb-1.5">
+              College Email
+            </label>
             <input
               type="email"
               inputMode="email"
@@ -264,14 +282,14 @@ function ForgotPasswordFlow({ onBack }) {
               placeholder="yourname@psgtech.ac.in"
               value={fpEmail}
               onChange={(e) => setFpEmail(e.target.value)}
-              className="w-full px-4 sm:px-5 py-3 sm:py-4 rounded-2xl border border-sage/30 bg-white focus:outline-none focus:ring-4 focus:ring-sage/20 focus:border-fern transition-all duration-300"
+              className="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-2xl border border-sage/30 bg-white focus:outline-none focus:ring-4 focus:ring-sage/20 focus:border-fern transition-all duration-300 text-sm"
             />
           </div>
           <button
             type="button"
             onClick={handleSendOtp}
             disabled={loading}
-            className="w-full py-3 sm:py-4 rounded-2xl bg-gradient-to-r from-sage via-fern to-hunter text-white font-bold text-lg shadow-xl active:scale-[0.98] hover:scale-[1.02] transition-all duration-300 disabled:opacity-60 disabled:scale-100 touch-manipulation"
+            className="w-full py-3 rounded-2xl bg-gradient-to-r from-sage via-fern to-hunter text-white font-bold text-base shadow-xl active:scale-[0.98] hover:scale-[1.02] transition-all duration-300 disabled:opacity-60 disabled:scale-100 touch-manipulation"
           >
             {loading ? "Sending OTP..." : "Send OTP"}
           </button>
@@ -280,9 +298,11 @@ function ForgotPasswordFlow({ onBack }) {
 
       {/* ── STEP 1: OTP ── */}
       {step === 1 && (
-        <div className="space-y-5">
+        <div className="space-y-4">
           <div>
-            <label className="text-sm font-semibold text-forest/80 block mb-2">Enter OTP</label>
+            <label className="text-xs sm:text-sm font-semibold text-forest/80 block mb-1.5">
+              Enter OTP
+            </label>
             <input
               type="text"
               inputMode="numeric"
@@ -291,11 +311,10 @@ function ForgotPasswordFlow({ onBack }) {
               maxLength={6}
               value={fpOtp}
               onChange={(e) => setFpOtp(e.target.value.replace(/\D/g, ""))}
-              className="w-full px-5 py-3 sm:py-4 rounded-2xl border border-sage/30 bg-white focus:outline-none focus:ring-4 focus:ring-sage/20 focus:border-fern transition-all duration-300 text-center text-2xl tracking-[0.5em] font-bold"
+              className="w-full px-4 py-2.5 sm:py-3 rounded-2xl border border-sage/30 bg-white focus:outline-none focus:ring-4 focus:ring-sage/20 focus:border-fern transition-all duration-300 text-center text-2xl tracking-[0.5em] font-bold"
             />
           </div>
-
-          <div className="flex items-center justify-between text-sm">
+          <div className="flex items-center justify-between text-xs sm:text-sm">
             <span className="text-forest/50">Didn't receive it?</span>
             <button
               type="button"
@@ -306,12 +325,11 @@ function ForgotPasswordFlow({ onBack }) {
               {otpTimer > 0 ? `Resend in ${otpTimer}s` : "Resend OTP"}
             </button>
           </div>
-
           <button
             type="button"
             onClick={handleVerifyOtp}
             disabled={loading}
-            className="w-full py-3 sm:py-4 rounded-2xl bg-gradient-to-r from-sage via-fern to-hunter text-white font-bold text-lg shadow-xl active:scale-[0.98] hover:scale-[1.02] transition-all duration-300 disabled:opacity-60 disabled:scale-100 touch-manipulation"
+            className="w-full py-3 rounded-2xl bg-gradient-to-r from-sage via-fern to-hunter text-white font-bold text-base shadow-xl active:scale-[0.98] hover:scale-[1.02] transition-all duration-300 disabled:opacity-60 disabled:scale-100 touch-manipulation"
           >
             {loading ? "Verifying..." : "Verify OTP"}
           </button>
@@ -320,9 +338,11 @@ function ForgotPasswordFlow({ onBack }) {
 
       {/* ── STEP 2: New Password ── */}
       {step === 2 && (
-        <div className="space-y-5">
+        <div className="space-y-4">
           <div>
-            <label className="text-sm font-semibold text-forest/80 block mb-2">New Password</label>
+            <label className="text-xs sm:text-sm font-semibold text-forest/80 block mb-1.5">
+              New Password
+            </label>
             <div className="relative">
               <input
                 type={showNewPass ? "text" : "password"}
@@ -330,20 +350,21 @@ function ForgotPasswordFlow({ onBack }) {
                 placeholder="Min. 8 characters"
                 value={fpNewPass}
                 onChange={(e) => setFpNewPass(e.target.value)}
-                className="w-full px-4 sm:px-5 py-3 sm:py-4 pr-12 rounded-2xl border border-sage/30 bg-white focus:outline-none focus:ring-4 focus:ring-sage/20 focus:border-fern transition-all duration-300"
+                className="w-full px-3 sm:px-4 py-2.5 sm:py-3 pr-11 rounded-2xl border border-sage/30 bg-white focus:outline-none focus:ring-4 focus:ring-sage/20 focus:border-fern transition-all duration-300 text-sm"
               />
               <button
                 type="button"
                 onClick={() => setShowNewPass(!showNewPass)}
-                className="absolute right-4 sm:right-5 top-1/2 -translate-y-1/2 text-fern touch-manipulation p-1"
+                className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 text-fern touch-manipulation p-1"
               >
                 <EyeIcon open={showNewPass} />
               </button>
             </div>
           </div>
-
           <div>
-            <label className="text-sm font-semibold text-forest/80 block mb-2">Confirm Password</label>
+            <label className="text-xs sm:text-sm font-semibold text-forest/80 block mb-1.5">
+              Confirm Password
+            </label>
             <div className="relative">
               <input
                 type={showConfirmPass ? "text" : "password"}
@@ -351,23 +372,22 @@ function ForgotPasswordFlow({ onBack }) {
                 placeholder="Re-enter new password"
                 value={fpConfirmPass}
                 onChange={(e) => setFpConfirmPass(e.target.value)}
-                className="w-full px-4 sm:px-5 py-3 sm:py-4 pr-12 rounded-2xl border border-sage/30 bg-white focus:outline-none focus:ring-4 focus:ring-sage/20 focus:border-fern transition-all duration-300"
+                className="w-full px-3 sm:px-4 py-2.5 sm:py-3 pr-11 rounded-2xl border border-sage/30 bg-white focus:outline-none focus:ring-4 focus:ring-sage/20 focus:border-fern transition-all duration-300 text-sm"
               />
               <button
                 type="button"
                 onClick={() => setShowConfirmPass(!showConfirmPass)}
-                className="absolute right-4 sm:right-5 top-1/2 -translate-y-1/2 text-fern touch-manipulation p-1"
+                className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 text-fern touch-manipulation p-1"
               >
                 <EyeIcon open={showConfirmPass} />
               </button>
             </div>
           </div>
-
           <button
             type="button"
             onClick={handleResetPassword}
             disabled={loading}
-            className="w-full py-3 sm:py-4 rounded-2xl bg-gradient-to-r from-sage via-fern to-hunter text-white font-bold text-lg shadow-xl active:scale-[0.98] hover:scale-[1.02] transition-all duration-300 disabled:opacity-60 disabled:scale-100 touch-manipulation"
+            className="w-full py-3 rounded-2xl bg-gradient-to-r from-sage via-fern to-hunter text-white font-bold text-base shadow-xl active:scale-[0.98] hover:scale-[1.02] transition-all duration-300 disabled:opacity-60 disabled:scale-100 touch-manipulation"
           >
             {loading ? "Resetting Password..." : "Reset Password"}
           </button>
@@ -378,9 +398,8 @@ function ForgotPasswordFlow({ onBack }) {
 }
 
 // ─── Main Login Page ─────────────────────────────────────────────────────────
-
 export default function LoginPage() {
-const [isSignup, setIsSignup] = useState(false);
+  const [isSignup, setIsSignup] = useState(false);
   const [showForgotPassword, setShowForgotPassword] = useState(false);
 
   const [loginData, setLoginData] = useState({ email: "", password: "" });
@@ -405,8 +424,6 @@ const [isSignup, setIsSignup] = useState(false);
 
   const [otpTimer, setOtpTimer] = useState(0);
   const [otpLoading, setOtpLoading] = useState(false);
-
-  // ── NEW: tracks whether OTP has been sent for signup ──
   const [otpSent, setOtpSent] = useState(false);
 
   useEffect(() => {
@@ -426,7 +443,14 @@ const [isSignup, setIsSignup] = useState(false);
     }
     setOtpSent(false);
     setOtpTimer(0);
-    setSignupData({ name: "", email: "", password: "", confirmPassword: "", phone: "", otp: "" });
+    setSignupData({
+      name: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+      phone: "",
+      otp: "",
+    });
   };
 
   // ── Login submit ──
@@ -436,34 +460,25 @@ const [isSignup, setIsSignup] = useState(false);
       setLoginError("Please enter your email and password.");
       return;
     }
-
     setLoginLoading(true);
     try {
       const response = await fetch(`${API_BASE}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ 
-          email: loginData.email, 
-          password: loginData.password 
+        body: JSON.stringify({
+          email: loginData.email,
+          password: loginData.password,
         }),
       });
-
       const data = await response.json();
-
       if (response.ok) {
-        localStorage.setItem('token', data.token);
-        localStorage.setItem('user', JSON.stringify(data.user));
-
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
         const role = data.user.role;
-        if (role === 'admin') {
-          window.location.href = '/admin/dashboard';
-        } else if (role === 'tutor') {
-          window.location.href = '/tutor/queue';
-        } else if (role === 'student') {
-          window.location.href = '/student/home';
-        } else {
-          window.location.href = '/';
-        }
+        if (role === "admin") window.location.href = "/admin/dashboard";
+        else if (role === "tutor") window.location.href = "/tutor/queue";
+        else if (role === "student") window.location.href = "/student/home";
+        else window.location.href = "/";
       } else {
         setLoginError(data.error || "Invalid email or password.");
       }
@@ -478,8 +493,7 @@ const [isSignup, setIsSignup] = useState(false);
   // ── Send OTP for Signup ──
   const handleOtp = async () => {
     setSignupError("");
-
-    if (!signupData.name || signupData.name.trim() === '') {
+    if (!signupData.name || signupData.name.trim() === "") {
       setSignupError("Full Name is required");
       return;
     }
@@ -508,7 +522,6 @@ const [isSignup, setIsSignup] = useState(false);
       return;
     }
     if (otpLoading) return;
-
     setOtpLoading(true);
     try {
       const response = await fetch(`${API_BASE}/auth/send-otp`, {
@@ -516,13 +529,11 @@ const [isSignup, setIsSignup] = useState(false);
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: signupData.email }),
       });
-
       const data = await response.json();
-
       if (response.ok) {
         alert("✅ OTP Sent! Check your email.");
         setOtpTimer(30);
-        setOtpSent(true); // ── LOCK all fields now ──
+        setOtpSent(true);
       } else {
         setSignupError(data.error || "Failed to send OTP. Please try again.");
       }
@@ -537,9 +548,13 @@ const [isSignup, setIsSignup] = useState(false);
   // ── Signup submit ──
   const handleSignup = async () => {
     setSignupError("");
-
-    if (!signupData.name || !signupData.email || !signupData.password || 
-        !signupData.confirmPassword || !signupData.otp) {
+    if (
+      !signupData.name ||
+      !signupData.email ||
+      !signupData.password ||
+      !signupData.confirmPassword ||
+      !signupData.otp
+    ) {
       setSignupError("Please fill all fields and verify OTP.");
       return;
     }
@@ -559,7 +574,6 @@ const [isSignup, setIsSignup] = useState(false);
       setSignupError("Please use your PSG college email (@psgtech.ac.in).");
       return;
     }
-
     setSignupLoading(true);
     try {
       const response = await fetch(`${API_BASE}/auth/signup`, {
@@ -572,13 +586,19 @@ const [isSignup, setIsSignup] = useState(false);
           phone: signupData.phone,
         }),
       });
-
       const data = await response.json();
       if (response.ok) {
         alert("✅ Account created successfully! Please login.");
         setIsSignup(false);
-        setOtpSent(false); // ── RESET lock on success ──
-        setSignupData({ name: "", email: "", password: "", confirmPassword: "", phone: "", otp: "" });
+        setOtpSent(false);
+        setSignupData({
+          name: "",
+          email: "",
+          password: "",
+          confirmPassword: "",
+          phone: "",
+          otp: "",
+        });
       } else {
         setSignupError(data.error || "Registration failed.");
       }
@@ -599,9 +619,11 @@ const [isSignup, setIsSignup] = useState(false);
 
       {/* Main Card */}
       <div className="w-full max-w-sm sm:max-w-lg md:max-w-2xl lg:max-w-5xl bg-white/10 backdrop-blur-2xl border border-white/20 rounded-[24px] sm:rounded-[32px] overflow-hidden shadow-2xl flex flex-col lg:flex-row animate-fadeUp">
-        {/* Left Panel */}
-        <div className="lg:w-1/2 bg-gradient-to-br from-sage via-fern to-hunter relative p-4 sm:p-6 lg:p-8 flex flex-col justify-between">
+
+        {/* ── Left Panel ── */}
+        <div className="lg:w-1/2 bg-gradient-to-br from-sage via-fern to-hunter relative p-4 sm:p-5 lg:p-8 flex flex-col justify-between">
           <div className="absolute inset-0 bg-black/10" />
+
           {/* Logo */}
           <div className="relative z-10 flex items-center gap-3 sm:gap-4">
             <div className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 bg-white flex items-center justify-center shadow-xl overflow-hidden p-1 shrink-0">
@@ -612,46 +634,54 @@ const [isSignup, setIsSignup] = useState(false);
               />
             </div>
             <div className="text-white">
-              <h2 className="font-bold text-sm sm:text-lg lg:text-2xl leading-tight">PSG COLLEGE OF TECHNOLOGY</h2>
+              <h2 className="font-bold text-sm sm:text-lg lg:text-2xl leading-tight">
+                PSG COLLEGE OF TECHNOLOGY
+              </h2>
             </div>
           </div>
 
-          {/* College Image — hidden on small phones to save space */}
-          <div className="relative z-10 hidden sm:flex justify-center items-center py-4 sm:py-6 lg:py-8">
+          {/* College Image — hidden on small phones */}
+          <div className="relative z-10 hidden sm:flex justify-center items-center py-3 sm:py-5 lg:py-8">
             <img
               src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRotXMt4ujHNblJi6nQ21qJVbW1PKQcf8N2uA&s"
               alt="PSG College of Technology"
-              className="rounded-2xl sm:rounded-3xl shadow-2xl object-cover w-full max-w-md h-36 sm:h-48 md:h-56 lg:h-[300px] hover:scale-105 transition duration-500"
+              className="rounded-2xl sm:rounded-3xl shadow-2xl object-cover w-full max-w-md h-36 sm:h-44 md:h-52 lg:h-[280px] hover:scale-105 transition duration-500"
             />
           </div>
 
           {/* Tagline */}
-          <div className="relative z-10 text-white mt-3 sm:mt-0">
-            <h1 className="text-base sm:text-xl lg:text-3xl font-black leading-tight mb-2 lg:mb-4">Internship Registration And Approval System</h1>
+          <div className="relative z-10 text-white mt-2 sm:mt-0">
+            <h1 className="text-sm sm:text-lg lg:text-3xl font-black leading-tight mb-1 lg:mb-3">
+              Internship Registration And Approval System
+            </h1>
           </div>
         </div>
 
-        {/* Right Panel */}
-        <div className="lg:w-1/2 bg-white/95 backdrop-blur-xl p-4 sm:p-6 md:p-8 lg:p-12 flex items-center overflow-y-auto">
+        {/* ── Right Panel ── */}
+        <div className="lg:w-1/2 bg-white/95 backdrop-blur-xl p-4 sm:p-5 md:p-7 lg:p-10 flex items-center overflow-y-auto max-h-[100dvh] lg:max-h-none">
           <div className="w-full">
             {showForgotPassword ? (
               <ForgotPasswordFlow onBack={() => setShowForgotPassword(false)} />
             ) : (
               <>
                 {/* Login / Sign Up Tabs */}
-                <div className="flex bg-sage/10 rounded-2xl p-1 mb-5 sm:mb-8">
+                <div className="flex bg-sage/10 rounded-2xl p-1 mb-4 sm:mb-5">
                   <button
                     onClick={() => handleTabSwitch(false)}
-                    className={`w-1/2 py-2.5 sm:py-3 rounded-xl font-bold text-sm sm:text-base transition-all duration-300 touch-manipulation ${
-                      !isSignup ? "bg-gradient-to-r from-fern to-hunter text-white shadow-lg" : "text-forest"
+                    className={`w-1/2 py-2 sm:py-2.5 rounded-xl font-bold text-sm sm:text-base transition-all duration-300 touch-manipulation ${
+                      !isSignup
+                        ? "bg-gradient-to-r from-fern to-hunter text-white shadow-lg"
+                        : "text-forest"
                     }`}
                   >
                     Login
                   </button>
                   <button
                     onClick={() => handleTabSwitch(true)}
-                    className={`w-1/2 py-2.5 sm:py-3 rounded-xl font-bold text-sm sm:text-base transition-all duration-300 touch-manipulation ${
-                      isSignup ? "bg-gradient-to-r from-fern to-hunter text-white shadow-lg" : "text-forest"
+                    className={`w-1/2 py-2 sm:py-2.5 rounded-xl font-bold text-sm sm:text-base transition-all duration-300 touch-manipulation ${
+                      isSignup
+                        ? "bg-gradient-to-r from-fern to-hunter text-white shadow-lg"
+                        : "text-forest"
                     }`}
                   >
                     Sign Up
@@ -659,51 +689,59 @@ const [isSignup, setIsSignup] = useState(false);
                 </div>
 
                 {/* Form Title */}
-                <div className="mb-5 sm:mb-8 text-center">
-                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-forest mb-1 sm:mb-2">
+                <div className="mb-4 sm:mb-5">
+                  <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-forest mb-0.5 sm:mb-1">
                     {isSignup ? "Create Account" : "Welcome Back"}
                   </h2>
-                  <p className="text-forest/60 text-sm sm:text-base">
+                  <p className="text-forest/60 text-xs sm:text-sm">
                     {isSignup ? "Create your account" : "Login to continue"}
                   </p>
                 </div>
 
-                {/* LOGIN FORM */}
+                {/* ── LOGIN FORM ── */}
                 {!isSignup ? (
-                  <div className="space-y-4 sm:space-y-5">
+                  <div className="space-y-3 sm:space-y-4">
                     {loginError && (
-                      <div className="bg-red-50 border border-red-200 text-red-600 text-sm px-4 py-3 rounded-xl">
+                      <div className="bg-red-50 border border-red-200 text-red-600 text-xs sm:text-sm px-3 sm:px-4 py-2.5 rounded-xl">
                         {loginError}
                       </div>
                     )}
                     <div>
-                      <label className="text-sm font-semibold text-forest/80 block mb-2">College Email</label>
+                      <label className="text-xs sm:text-sm font-semibold text-forest/80 block mb-1.5">
+                        College Email
+                      </label>
                       <input
                         type="email"
                         inputMode="email"
                         autoComplete="email"
                         placeholder="yourname@psgtech.ac.in"
                         value={loginData.email}
-                        onChange={(e) => setLoginData({ ...loginData, email: e.target.value })}
-                        className="w-full px-4 sm:px-5 py-3 sm:py-4 rounded-2xl border border-sage/30 bg-white focus:outline-none focus:ring-4 focus:ring-sage/20 focus:border-fern transition-all duration-300"
+                        onChange={(e) =>
+                          setLoginData({ ...loginData, email: e.target.value })
+                        }
+                        className="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-2xl border border-sage/30 bg-white focus:outline-none focus:ring-4 focus:ring-sage/20 focus:border-fern transition-all duration-300 text-sm"
                       />
                     </div>
                     <div>
-                      <label className="text-sm font-semibold text-forest/80 block mb-2">Password</label>
+                      <label className="text-xs sm:text-sm font-semibold text-forest/80 block mb-1.5">
+                        Password
+                      </label>
                       <div className="relative">
                         <input
                           type={showPassword ? "text" : "password"}
                           autoComplete="current-password"
                           placeholder="Enter your password"
                           value={loginData.password}
-                          onChange={(e) => setLoginData({ ...loginData, password: e.target.value })}
+                          onChange={(e) =>
+                            setLoginData({ ...loginData, password: e.target.value })
+                          }
                           onKeyDown={(e) => e.key === "Enter" && handleLogin()}
-                          className="w-full px-4 sm:px-5 py-3 sm:py-4 pr-12 rounded-2xl border border-sage/30 bg-white focus:outline-none focus:ring-4 focus:ring-sage/20 focus:border-fern transition-all duration-300"
+                          className="w-full px-3 sm:px-4 py-2.5 sm:py-3 pr-11 rounded-2xl border border-sage/30 bg-white focus:outline-none focus:ring-4 focus:ring-sage/20 focus:border-fern transition-all duration-300 text-sm"
                         />
                         <button
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
-                          className="absolute right-4 sm:right-5 top-1/2 -translate-y-1/2 text-fern touch-manipulation p-1"
+                          className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 text-fern touch-manipulation p-1"
                         >
                           <EyeIcon open={showPassword} />
                         </button>
@@ -713,7 +751,7 @@ const [isSignup, setIsSignup] = useState(false);
                       <button
                         type="button"
                         onClick={() => setShowForgotPassword(true)}
-                        className="text-sm text-fern font-semibold hover:underline touch-manipulation"
+                        className="text-xs sm:text-sm text-fern font-semibold hover:underline touch-manipulation"
                       >
                         Forgot Password?
                       </button>
@@ -722,128 +760,174 @@ const [isSignup, setIsSignup] = useState(false);
                       type="button"
                       onClick={handleLogin}
                       disabled={loginLoading}
-                      className="w-full py-3 sm:py-4 rounded-2xl bg-gradient-to-r from-sage via-fern to-hunter text-white font-bold text-lg shadow-xl active:scale-[0.98] hover:scale-[1.02] hover:shadow-2xl transition-all duration-300 disabled:opacity-60 disabled:scale-100 touch-manipulation"
+                      className="w-full py-3 rounded-2xl bg-gradient-to-r from-sage via-fern to-hunter text-white font-bold text-base shadow-xl active:scale-[0.98] hover:scale-[1.02] hover:shadow-2xl transition-all duration-300 disabled:opacity-60 disabled:scale-100 touch-manipulation"
                     >
                       {loginLoading ? "Logging in..." : "Login"}
                     </button>
                   </div>
+
                 ) : (
-                  /* SIGNUP FORM */
-                  <div className="space-y-3 sm:space-y-5">
+                  /* ── SIGNUP FORM ── */
+                  <div className="space-y-2.5 sm:space-y-3">
                     {signupError && (
-                      <div className="bg-red-50 border border-red-200 text-red-600 text-sm px-4 py-3 rounded-xl">
+                      <div className="bg-red-50 border border-red-200 text-red-600 text-xs sm:text-sm px-3 sm:px-4 py-2.5 rounded-xl">
                         {signupError}
                       </div>
                     )}
 
                     {/* OTP sent notice banner */}
                     {otpSent && (
-                      <div className="bg-fern/10 border border-fern/30 text-fern text-sm px-4 py-3 rounded-xl flex items-center gap-2">
-                        <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                      <div className="bg-fern/10 border border-fern/30 text-fern text-xs px-3 py-2 rounded-xl flex items-center gap-2">
+                        <svg
+                          className="w-3.5 h-3.5 shrink-0"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          strokeWidth={2}
+                          stroke="currentColor"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"
+                          />
                         </svg>
                         Fields are locked after OTP is sent. Enter the OTP and complete signup.
                       </div>
                     )}
 
-                    <div>
-                      <label className="text-sm font-semibold text-forest/80 block mb-2">Full Name</label>
-                      <input
-                        type="text"
-                        autoComplete="name"
-                        placeholder="Enter name as per college record"
-                        value={signupData.name}
-                        onChange={(e) => !otpSent && setSignupData({ ...signupData, name: e.target.value })}
-                        disabled={otpSent}
-                        className={`w-full px-4 py-3 rounded-2xl border border-sage/30 bg-white 
-    focus:outline-none focus:ring-4 focus:ring-sage/20 focus:border-fern 
-    transition-all duration-300 text-base
-    ${otpSent ? "opacity-60 cursor-not-allowed bg-sage/10" : ""}`}
-                      />
+                    {/* Row 1: Name + Phone side by side */}
+                    <div className="grid grid-cols-2 gap-2 sm:gap-3">
+                      <div>
+                        <label className="text-xs font-semibold text-forest/80 block mb-1">
+                          Full Name
+                        </label>
+                        <input
+                          type="text"
+                          autoComplete="name"
+                          placeholder="As per college record"
+                          value={signupData.name}
+                          onChange={(e) =>
+                            !otpSent &&
+                            setSignupData({ ...signupData, name: e.target.value })
+                          }
+                          disabled={otpSent}
+                          className={`w-full px-3 py-2.5 rounded-2xl border border-sage/30 bg-white focus:outline-none focus:ring-4 focus:ring-sage/20 focus:border-fern transition-all duration-300 text-xs sm:text-sm ${
+                            otpSent ? "opacity-60 cursor-not-allowed bg-sage/10" : ""
+                          }`}
+                        />
+                      </div>
+                      <div>
+                        <label className="text-xs font-semibold text-forest/80 block mb-1">
+                          Phone Number
+                        </label>
+                        <input
+                          type="tel"
+                          inputMode="numeric"
+                          autoComplete="tel"
+                          placeholder="9876543210"
+                          value={signupData.phone}
+                          onChange={(e) =>
+                            !otpSent &&
+                            setSignupData({ ...signupData, phone: e.target.value })
+                          }
+                          disabled={otpSent}
+                          className={`w-full px-3 py-2.5 rounded-2xl border border-sage/30 bg-white focus:outline-none focus:ring-4 focus:ring-sage/20 focus:border-fern transition-all duration-300 text-xs sm:text-sm ${
+                            otpSent ? "opacity-60 cursor-not-allowed bg-sage/10" : ""
+                          }`}
+                        />
+                      </div>
                     </div>
 
+                    {/* Row 2: Email full width */}
                     <div>
-                      <label className="text-sm font-semibold text-forest/80 block mb-2">College Email</label>
+                      <label className="text-xs font-semibold text-forest/80 block mb-1">
+                        College Email
+                      </label>
                       <input
                         type="email"
                         inputMode="email"
                         autoComplete="email"
                         placeholder="yourname@psgtech.ac.in"
                         value={signupData.email}
-                        onChange={(e) => !otpSent && setSignupData({ ...signupData, email: e.target.value })}
+                        onChange={(e) =>
+                          !otpSent &&
+                          setSignupData({ ...signupData, email: e.target.value })
+                        }
                         disabled={otpSent}
-                        className={`w-full px-4 py-3 rounded-2xl border border-sage/30 bg-white 
-    focus:outline-none focus:ring-4 focus:ring-sage/20 focus:border-fern 
-    transition-all duration-300 text-base
-    ${otpSent ? "opacity-60 cursor-not-allowed bg-sage/10" : ""}`}                      />
+                        className={`w-full px-3 py-2.5 rounded-2xl border border-sage/30 bg-white focus:outline-none focus:ring-4 focus:ring-sage/20 focus:border-fern transition-all duration-300 text-xs sm:text-sm ${
+                          otpSent ? "opacity-60 cursor-not-allowed bg-sage/10" : ""
+                        }`}
+                      />
                     </div>
 
-                    <div>
-                      <label className="text-sm font-semibold text-forest/80 block mb-2">Phone Number</label>
-                      <input
-                        type="tel"
-                        inputMode="numeric"
-                        autoComplete="tel"
-                        placeholder="9876543210"
-                        value={signupData.phone}
-                        onChange={(e) => !otpSent && setSignupData({ ...signupData, phone: e.target.value })}
-                        disabled={otpSent}
-                        className={`w-full px-4 py-3 rounded-2xl border border-sage/30 bg-white 
-    focus:outline-none focus:ring-4 focus:ring-sage/20 focus:border-fern 
-    transition-all duration-300 text-base
-    ${otpSent ? "opacity-60 cursor-not-allowed bg-sage/10" : ""}`}                      />
-                    </div>
-
-                    <div>
-                      <label className="text-sm font-semibold text-forest/80 block mb-2">Password</label>
-                      <div className="relative">
-                        <input
-                          type={showSignupPassword ? "text" : "password"}
-                          autoComplete="new-password"
-                          placeholder="Create password (min. 8 chars)"
-                          value={signupData.password}
-                          onChange={(e) => !otpSent && setSignupData({ ...signupData, password: e.target.value })}
-                          disabled={otpSent}
-                          className={`w-full px-4 py-3 rounded-2xl border border-sage/30 bg-white 
-    focus:outline-none focus:ring-4 focus:ring-sage/20 focus:border-fern 
-    transition-all duration-300 text-base
-    ${otpSent ? "opacity-60 cursor-not-allowed bg-sage/10" : ""}`}                        />
-                        <button
-                          type="button"
-                          onClick={() => setShowSignupPassword(!showSignupPassword)}
-                          className="absolute right-4 sm:right-5 top-1/2 -translate-y-1/2 text-fern touch-manipulation p-1"
-                        >
-                          <EyeIcon open={showSignupPassword} />
-                        </button>
+                    {/* Row 3: Password + Confirm side by side */}
+                    <div className="grid grid-cols-2 gap-2 sm:gap-3">
+                      <div>
+                        <label className="text-xs font-semibold text-forest/80 block mb-1">
+                          Password
+                        </label>
+                        <div className="relative">
+                          <input
+                            type={showSignupPassword ? "text" : "password"}
+                            autoComplete="new-password"
+                            placeholder="Min. 8 chars"
+                            value={signupData.password}
+                            onChange={(e) =>
+                              !otpSent &&
+                              setSignupData({ ...signupData, password: e.target.value })
+                            }
+                            disabled={otpSent}
+                            className={`w-full px-3 py-2.5 pr-9 rounded-2xl border border-sage/30 bg-white focus:outline-none focus:ring-4 focus:ring-sage/20 focus:border-fern transition-all duration-300 text-xs sm:text-sm ${
+                              otpSent ? "opacity-60 cursor-not-allowed bg-sage/10" : ""
+                            }`}
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setShowSignupPassword(!showSignupPassword)}
+                            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-fern touch-manipulation p-0.5"
+                          >
+                            <EyeIcon open={showSignupPassword} />
+                          </button>
+                        </div>
+                      </div>
+                      <div>
+                        <label className="text-xs font-semibold text-forest/80 block mb-1">
+                          Confirm Password
+                        </label>
+                        <div className="relative">
+                          <input
+                            type={showConfirmPassword ? "text" : "password"}
+                            autoComplete="new-password"
+                            placeholder="Re-enter"
+                            value={signupData.confirmPassword}
+                            onChange={(e) =>
+                              !otpSent &&
+                              setSignupData({
+                                ...signupData,
+                                confirmPassword: e.target.value,
+                              })
+                            }
+                            disabled={otpSent}
+                            className={`w-full px-3 py-2.5 pr-9 rounded-2xl border border-sage/30 bg-white focus:outline-none focus:ring-4 focus:ring-sage/20 focus:border-fern transition-all duration-300 text-xs sm:text-sm ${
+                              otpSent ? "opacity-60 cursor-not-allowed bg-sage/10" : ""
+                            }`}
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-fern touch-manipulation p-0.5"
+                          >
+                            <EyeIcon open={showConfirmPassword} />
+                          </button>
+                        </div>
                       </div>
                     </div>
 
+                    {/* Row 4: OTP input + Get OTP button */}
                     <div>
-                      <label className="text-sm font-semibold text-forest/80 block mb-2">Confirm Password</label>
-                      <div className="relative">
-                        <input
-                          type={showConfirmPassword ? "text" : "password"}
-                          autoComplete="new-password"
-                          placeholder="Re-enter password"
-                          value={signupData.confirmPassword}
-                          onChange={(e) => !otpSent && setSignupData({ ...signupData, confirmPassword: e.target.value })}
-                          disabled={otpSent}
-                          className={`w-full px-4 py-3 rounded-2xl border border-sage/30 bg-white 
-    focus:outline-none focus:ring-4 focus:ring-sage/20 focus:border-fern 
-    transition-all duration-300 text-base
-    ${otpSent ? "opacity-60 cursor-not-allowed bg-sage/10" : ""}`}                        />
-                        <button
-                          type="button"
-                          onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                          className="absolute right-4 sm:right-5 top-1/2 -translate-y-1/2 text-fern touch-manipulation p-1"
-                        >
-                          <EyeIcon open={showConfirmPassword} />
-                        </button>
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="text-sm font-semibold text-forest/80 block mb-2">OTP Verification</label>
+                      <label className="text-xs font-semibold text-forest/80 block mb-1">
+                        OTP Verification
+                      </label>
                       <div className="flex gap-2 sm:gap-3">
                         <input
                           type="text"
@@ -851,27 +935,32 @@ const [isSignup, setIsSignup] = useState(false);
                           autoComplete="one-time-code"
                           placeholder="Enter OTP"
                           value={signupData.otp}
-                          onChange={(e) => setSignupData({ ...signupData, otp: e.target.value.replace(/\D/g, "") })}
+                          onChange={(e) =>
+                            setSignupData({
+                              ...signupData,
+                              otp: e.target.value.replace(/\D/g, ""),
+                            })
+                          }
                           maxLength={6}
-                          className={`w-full px-4 py-3 rounded-2xl border border-sage/30 bg-white 
-    focus:outline-none focus:ring-4 focus:ring-sage/20 focus:border-fern 
-    transition-all duration-300 text-base
-    ${otpSent ? "opacity-60 cursor-not-allowed bg-sage/10" : ""}`}                        />
+                          className="flex-1 px-3 py-2.5 rounded-2xl border border-sage/30 bg-white focus:outline-none focus:ring-4 focus:ring-sage/20 focus:border-fern transition-all duration-300 text-xs sm:text-sm"
+                        />
                         <button
                           type="button"
                           onClick={handleOtp}
                           disabled={otpTimer > 0 || otpLoading}
-                          className="px-3 sm:px-5 rounded-2xl bg-gradient-to-r from-sage to-fern text-white font-bold text-xs sm:text-sm shadow-lg active:scale-95 hover:from-fern hover:to-hunter hover:scale-105 transition-all duration-300 disabled:opacity-50 whitespace-nowrap touch-manipulation">
+                          className="px-3 sm:px-4 rounded-2xl bg-gradient-to-r from-sage to-fern text-white font-bold text-xs shadow-lg active:scale-95 hover:from-fern hover:to-hunter hover:scale-105 transition-all duration-300 disabled:opacity-50 whitespace-nowrap touch-manipulation"
+                        >
                           {otpLoading ? "Sending..." : otpTimer > 0 ? `${otpTimer}s` : "Get OTP"}
                         </button>
                       </div>
                     </div>
 
+                    {/* Submit button */}
                     <button
                       type="button"
                       onClick={handleSignup}
                       disabled={signupLoading}
-                      className="w-full py-3 sm:py-4 rounded-2xl bg-gradient-to-r from-sage via-fern to-hunter text-white font-bold text-lg shadow-xl active:scale-[0.98] hover:scale-[1.02] hover:shadow-2xl transition-all duration-300 disabled:opacity-60 disabled:scale-100 touch-manipulation"
+                      className="w-full py-2.5 sm:py-3 rounded-2xl bg-gradient-to-r from-sage via-fern to-hunter text-white font-bold text-base shadow-xl active:scale-[0.98] hover:scale-[1.02] hover:shadow-2xl transition-all duration-300 disabled:opacity-60 disabled:scale-100 touch-manipulation"
                     >
                       {signupLoading ? "Creating Account..." : "Create Account"}
                     </button>
@@ -881,6 +970,7 @@ const [isSignup, setIsSignup] = useState(false);
             )}
           </div>
         </div>
+
       </div>
     </div>
   );
