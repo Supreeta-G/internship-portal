@@ -1,29 +1,50 @@
 services:
+  internship_postgres:
+    image: postgres:16
+    container_name: internship_postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: supreeta
+      POSTGRES_DB: intern-final-db
+    ports:
+      - "5434:5432"
+    volumes:
+      - internship_postgres_data:/var/lib/postgresql/data
+    networks:
+      - internship_network
+    restart: unless-stopped
 
-  backend:
+  internship_backend:
     build: ./backend
-    container_name: psg_backend
+    container_name: internship_backend
     ports:
       - "5002:5002"
     env_file:
       - ./backend/.env
     volumes:
       - ./backend/uploads:/app/uploads
+    depends_on:
+      - internship_postgres
     networks:
-      - psg_network
+      - internship_network
     restart: unless-stopped
 
-  frontend:
+  internship_frontend:
     build: ./frontend
-    container_name: psg_frontend
+    container_name: internship_frontend
     ports:
       - "5555:5173"
     env_file:
       - ./frontend/.env
     depends_on:
-      - backend
+      - internship_backend
+    networks:
+      - internship_network
     restart: unless-stopped
 
 networks:
-  psg_network:
+  internship_network:
     driver: bridge
+
+volumes:
+  internship_postgres_data:
