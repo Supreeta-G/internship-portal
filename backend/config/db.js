@@ -25,9 +25,10 @@ const connectToDb = async () => {
         client.release();
         console.log('✅ Successfully connected to Neon Database');
     } catch (err) {
-        console.error('❌ Database connection error:', err.message);
-        throw err;
-    }
+    console.error('❌ Database connection error FULL:');
+    console.error(err);
+    throw err;
+}
 };
 
 module.exports = { pool, connectToDb };
