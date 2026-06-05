@@ -23,12 +23,16 @@ const connectToDb = async () => {
     try {
         const client = await pool.connect();
         client.release();
-        console.log('✅ Successfully connected to Neon Database');
+        
+        // Improved message
+        console.log('✅ Successfully connected to Database');
+        console.log(`📍 Connected to: ${process.env.DATABASE_URL ? 'Local PostgreSQL' : 'Unknown DB'}`);
+        
     } catch (err) {
-    console.error('❌ Database connection error FULL:');
-    console.error(err);
-    throw err;
-}
+        console.error('❌ Database connection error FULL:');
+        console.error(err);
+        throw err;
+    }
 };
 
 module.exports = { pool, connectToDb };

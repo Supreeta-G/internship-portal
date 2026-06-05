@@ -9,6 +9,8 @@ services:
       - ./backend/.env
     volumes:
       - ./backend/uploads:/app/uploads
+    networks:
+      - psg_network
     restart: unless-stopped
 
   frontend:
@@ -21,3 +23,7 @@ services:
     depends_on:
       - backend
     restart: unless-stopped
+
+networks:
+  psg_network:
+    driver: bridge
