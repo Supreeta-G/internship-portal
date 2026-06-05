@@ -87,10 +87,11 @@ const startServer = async () => {
     app.listen(PORT, () => {
       console.log(`🚀 Server running on http://localhost:${PORT}`);
     });
-  } catch (err) {
-    console.error('❌ Failed to start:', err.message);
-    process.exit(1);
-  }
+  }catch (err) {
+  console.error('❌ Failed to start FULL ERROR:');
+  console.error(err);
+  process.exit(1);
+}
 };
 
 startServer();
